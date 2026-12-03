@@ -2,12 +2,12 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-<title>Cabiclair</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cabiclair · Sites internet pour praticiens bien-être</title>
 <meta name="description" content="Sites internet pour praticiens bien-être qui s'installent : simples, conformes et à votre nom. Essentiel 390 €, Cabinet 690 €, paiement en 2 fois sans frais.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Jost:ital,wght@0,300..600;1,300..600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&family=Source+Sans+3:ital,wght@0,400..600;1,400..600&display=swap">
 <style>
 /* Mise en page : « le téléphone ». Ouverture bleu pastel avec un téléphone qui fait défiler le site d'un praticien jusqu'à la réservation ; sections blanches en une colonne de lecture, les offres côte à côte sur grand écran ; le contact referme la page sur le même bleu. */
 :root {
@@ -49,13 +49,13 @@
   --terra-text: #9A4426;
   --terra-soft: #F7E6DD;
   --screen-terra: #B0532F;
-  --font-display: "Cormorant Garamond", "Cormorant", Garamond, "Times New Roman", serif;
-  --font-body: "Jost", "Avenir Next", "Segoe UI", Arial, sans-serif;
-  --step--1: 0.9rem;
-  --step-0: 1.0625rem;
+  --font-display: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-body: "Source Sans 3", "Source Sans Pro", "Segoe UI", Arial, sans-serif;
+  --step--1: 0.95rem;
+  --step-0: 1.125rem;
   --step-1: 1.2rem;
-  --step-3: clamp(2.1rem, 1.5rem + 2.4vw, 3rem);
-  --step-4: clamp(2.7rem, 1.8rem + 4vw, 4.4rem);
+  --step-3: clamp(1.9rem, 1.35rem + 2.15vw, 2.7rem);
+  --step-4: clamp(2.45rem, 1.6rem + 3.6vw, 3.95rem);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -151,15 +151,15 @@ strong { font-weight: 600; }
   font-family: var(--font-display);
   font-style: italic;
   font-weight: 500;
-  font-size: 1.3rem;
-  line-height: 1.2;
+  font-size: 1.2rem;
+  line-height: 1.25;
   color: var(--accent);
 }
 h2 {
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: 500;
   font-size: var(--step-3);
-  line-height: 1.08;
+  line-height: 1.12;
   letter-spacing: -0.005em;
   text-wrap: balance;
 }
@@ -216,20 +216,58 @@ h3 {
 }
 .brand {
   font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 1.75rem;
+  font-weight: 500;
+  font-size: 1.6rem;
   line-height: 1;
-  letter-spacing: 0.01em;
+  letter-spacing: 0;
   color: var(--ink);
   text-decoration: none;
   white-space: nowrap;
 }
 .brand em { font-style: italic; font-weight: 500; color: var(--accent); }
-.nav { display: none; gap: 28px; font-size: 0.98rem; }
+.nav { display: flex; gap: 28px; font-size: 0.98rem; }
 .nav a { color: var(--ink-soft); text-decoration: none; }
 .nav a:hover { color: var(--ink); }
 .header-actions { display: flex; align-items: center; gap: 28px; }
-@media (min-width: 900px) { .nav { display: flex; } }
+/* Mobile et tablette : les liens passent sur une rangée compacte sous le logo, qui défile si l'écran est étroit. */
+@media (max-width: 899.98px) {
+  .site-header .wrap { flex-wrap: wrap; row-gap: 2px; }
+  .header-actions { display: contents; }
+  .nav {
+    order: 3;
+    flex: 1 0 100%;
+    gap: 24px;
+    margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+    margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    overflow-x: auto;
+    scrollbar-width: none;
+    font-size: 0.95rem;
+  }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav a { flex: none; padding-block: 6px; }
+}
+/* Très petits écrans : le logo et le bouton restent sur la même ligne. */
+@media (max-width: 374.98px) {
+  .brand { font-size: 1.4rem; }
+  .site-header .btn-small { padding: 0 14px; font-size: 0.88rem; }
+}
+/* Les éléments atteints au clavier ou par un lien interne ne passent plus sous l'en-tête fixe. */
+html { scroll-padding-top: 116px; }
+@media (min-width: 900px) { html { scroll-padding-top: 80px; } }
+[tabindex="-1"]:focus { outline: none; }
+.sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
 
 /* Ouverture */
 .hero { background: var(--sky); }
@@ -242,9 +280,9 @@ h3 {
 .hero-text { display: grid; gap: 20px; align-content: start; min-width: 0; }
 .hero h1 {
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: 500;
   font-size: var(--step-4);
-  line-height: 1.02;
+  line-height: 1.06;
   letter-spacing: -0.01em;
   text-wrap: balance;
 }
@@ -264,7 +302,7 @@ h3 {
 /* Le téléphone */
 .scene { display: grid; justify-items: center; gap: 16px; min-width: 0; }
 .scene-tag {
-  font-size: 0.8rem;
+  font-size: 0.85rem;
   font-weight: 500;
   color: var(--ink-soft);
   background: var(--bg);
@@ -562,10 +600,43 @@ h3 {
   90%, 100% { opacity: 0; transform: translateY(-16px); }
 }
 .scene figcaption { color: var(--ink-soft); font-size: var(--step--1); text-align: center; }
+/* Bouton pause de l'animation du téléphone */
+.anim-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 16px;
+  border: 1px solid var(--ink-soft);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+}
+.anim-toggle:hover { border-color: var(--ink); }
+.anim-toggle::before {
+  content: "";
+  flex: none;
+  width: 9px;
+  height: 10px;
+  background: linear-gradient(to right, currentColor 0 34%, transparent 34% 66%, currentColor 66% 100%);
+}
+.scene.is-paused .anim-toggle::before {
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+.scene.is-paused .phone *,
+.scene.is-paused .phone *::before,
+.scene.is-paused .phone *::after { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .anim-toggle { display: none !important; } }
 
-/* Lancement */
-.launch { background: var(--bg-alt); border-bottom: 1px solid var(--line); }
-.launch .wrap {
+/* Bandeau d'annonce (mini-audit) */
+.announce { background: var(--bg-alt); border-bottom: 1px solid var(--line); }
+.announce .wrap {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -573,12 +644,12 @@ h3 {
   gap: 8px 24px;
   padding-block: 18px;
 }
-.launch p { max-width: 60ch; }
-.launch strong { font-family: var(--font-display); font-style: italic; font-weight: 600; font-size: 1.25rem; color: var(--accent); }
-.launch a { color: var(--accent); font-weight: 500; text-underline-offset: 4px; }
+.announce p { max-width: 60ch; }
+.announce strong { font-family: var(--font-display); font-style: italic; font-weight: 500; font-size: 1.2rem; color: var(--accent); }
+.announce a { display: inline-block; padding-block: 8px; color: var(--accent); font-weight: 500; text-underline-offset: 4px; }
 
 /* Sections */
-.section { padding-block: 64px; scroll-margin-top: 76px; }
+.section { padding-block: 64px; }
 .section > .wrap { display: grid; gap: 36px; }
 @media (min-width: 900px) { .section { padding-block: 100px; } }
 .band-alt { background: var(--bg-alt); }
@@ -599,6 +670,97 @@ h3 {
 }
 .why-item p { color: var(--ink-soft); max-width: 46ch; }
 
+/* Dernière réalisation */
+.work {
+  display: grid;
+  gap: 20px;
+  padding: 26px;
+  background: var(--bg-alt);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  min-width: 0;
+}
+@media (min-width: 760px) {
+  .work { grid-template-columns: minmax(0, 1fr) auto; align-items: end; column-gap: 40px; padding: 30px 32px; }
+}
+.work-text { display: grid; gap: 8px; min-width: 0; }
+.work h3 { font-family: var(--font-display); font-weight: 500; font-size: 1.6rem; line-height: 1.15; }
+.work-desc { color: var(--ink-soft); max-width: 60ch; }
+.work .btn { justify-self: start; }
+
+/* Témoignage */
+.testimonial { background: var(--sky); }
+/* Une phrase phare, la signature, puis le texte complet à déplier. */
+.pull { display: grid; gap: 20px; max-width: 44rem; min-width: 0; }
+.pull-fig { margin: 0; display: grid; gap: 22px; }
+.pull-fig blockquote { margin: 0; }
+.pull-quote {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.55rem, 1.25rem + 1.3vw, 2.1rem);
+  line-height: 1.3;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+.who { display: flex; align-items: center; gap: 12px; }
+.who-text { display: grid; line-height: 1.35; }
+.who-name { font-weight: 600; color: var(--ink); }
+.who-role { color: var(--ink-soft); font-size: var(--step--1); }
+.avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--terra-soft);
+  color: var(--terra-text);
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 500;
+  line-height: 1;
+}
+.pull-more summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  cursor: pointer;
+  color: var(--accent);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  list-style: none;
+}
+.pull-more summary::-webkit-details-marker { display: none; }
+.pull-more summary::after {
+  content: "+";
+  content: "+" / "";
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font-size: 0.95rem;
+}
+.pull-more[open] summary::after { content: "−"; content: "−" / ""; }
+.pull-full {
+  margin: 8px 0 0;
+  display: grid;
+  gap: 12px;
+  padding-left: 16px;
+  border-left: 2px solid var(--terra);
+  color: var(--ink);
+  line-height: 1.6;
+}
+.testimonial-grid { display: grid; gap: 32px; min-width: 0; }
+@media (min-width: 900px) {
+  .testimonial-grid { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 64px; align-items: end; }
+}
+.testimonial .work { background: var(--card); grid-template-columns: minmax(0, 1fr); align-items: start; }
+
 /* Offres */
 .offers { display: grid; gap: 20px; }
 @media (min-width: 760px) { .offers { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -613,7 +775,7 @@ h3 {
   min-width: 0;
 }
 .offer-top { display: grid; gap: 4px; }
-.offer-name { font-family: var(--font-display); font-weight: 600; font-size: 2rem; line-height: 1.1; }
+.offer-name { font-family: var(--font-display); font-weight: 500; font-size: 1.8rem; line-height: 1.1; }
 .offer-for { color: var(--ink-soft); }
 .price {
   display: flex;
@@ -626,8 +788,8 @@ h3 {
 }
 .price-amount {
   font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 3rem;
+  font-weight: 500;
+  font-size: 2.7rem;
   line-height: 1.15;
   font-variant-numeric: lining-nums tabular-nums;
   color: var(--accent);
@@ -658,7 +820,7 @@ h3 {
 }
 @media (min-width: 760px) { .suivi { grid-template-columns: 220px minmax(0, 1fr); align-items: baseline; } }
 .suivi-name { display: grid; gap: 2px; }
-.suivi-name strong { font-family: var(--font-display); font-weight: 600; font-size: 1.75rem; line-height: 1.1; }
+.suivi-name strong { font-family: var(--font-display); font-weight: 500; font-size: 1.6rem; line-height: 1.1; }
 .suivi-name span { font-weight: 500; color: var(--accent); font-variant-numeric: tabular-nums; }
 .suivi p { color: var(--ink-soft); }
 .fine { display: grid; gap: 6px; color: var(--ink-soft); font-size: var(--step--1); }
@@ -677,6 +839,7 @@ h3 {
 .step { position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 16px; counter-increment: step; }
 .step::before {
   content: counter(step);
+  content: counter(step) / "";
   position: relative;
   display: grid;
   place-items: center;
@@ -686,16 +849,16 @@ h3 {
   background: var(--sky);
   color: var(--accent);
   font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 1.45rem;
+  font-weight: 500;
+  font-size: 1.35rem;
   line-height: 1;
 }
 .step-body { display: grid; gap: 4px; padding-top: 4px; min-width: 0; }
-.step-when { font-family: var(--font-display); font-style: italic; font-size: 1.1rem; color: var(--ink-soft); }
+.step-when { font-family: var(--font-display); font-style: italic; font-weight: 500; font-size: 1.15rem; line-height: 1.3; color: var(--ink-soft); }
 .step-title { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
 .pay {
   font-family: var(--font-body);
-  font-size: 0.76rem;
+  font-size: 0.85rem;
   font-weight: 500;
   color: var(--accent);
   border: 1px solid var(--accent);
@@ -707,7 +870,7 @@ h3 {
 /* Conformité */
 .conform { display: grid; gap: 36px; }
 @media (min-width: 900px) { .conform { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 64px; align-items: start; } }
-.source-link { color: var(--accent); font-weight: 500; text-underline-offset: 4px; }
+.source-link { display: inline-block; padding-block: 10px; margin-block: -10px; color: var(--accent); font-weight: 500; text-underline-offset: 4px; }
 .checks { display: grid; gap: 12px; }
 .checks li {
   position: relative;
@@ -764,6 +927,7 @@ h3 {
 .faq summary::-webkit-details-marker { display: none; }
 .faq summary::after {
   content: "+";
+  content: "+" / "";
   flex: none;
   display: grid;
   place-items: center;
@@ -774,11 +938,11 @@ h3 {
   font-weight: 300;
   color: var(--accent);
 }
-.faq details[open] summary::after { content: "−"; }
+.faq details[open] summary::after { content: "−"; content: "−" / ""; }
 .faq details p { padding-bottom: 20px; color: var(--ink-soft); max-width: 62ch; }
 
 /* Contact */
-.contact { background: var(--sky); scroll-margin-top: 76px; }
+.contact { background: var(--sky); }
 .contact .wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: 36px; padding-block: 64px 72px; }
 @media (min-width: 900px) { .contact .wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 64px; align-items: start; padding-block: 100px; } }
 .options { display: grid; gap: 14px; }
@@ -797,8 +961,8 @@ h3 {
 .copy-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
 .addr { font-weight: 500; color: var(--ink); overflow-wrap: anywhere; user-select: all; text-underline-offset: 4px; }
 
-.cal-block { grid-column: 1 / -1; display: grid; gap: 12px; min-width: 0; scroll-margin-top: 76px; }
-.cal-title { font-family: var(--font-display); font-style: italic; font-weight: 500; font-size: 1.4rem; line-height: 1.2; color: var(--accent); }
+.cal-block { grid-column: 1 / -1; display: grid; gap: 12px; min-width: 0; }
+.cal-title { font-family: var(--font-display); font-style: italic; font-weight: 500; font-size: 1.3rem; line-height: 1.2; color: var(--accent); }
 .cal-frame { width: 100%; max-width: 100%; min-height: 540px; overflow: hidden; background: var(--card); border: 1px solid var(--line); border-radius: 16px; }
 .cal-frame iframe { width: 100% !important; max-width: 100% !important; }
 .cal-fallback { font-size: var(--step--1); color: var(--ink-soft); }
@@ -820,8 +984,8 @@ h3 {
 /* Touches de terracotta */
 .hero h1 em { color: var(--terra); }
 .eyebrow { color: var(--terra-text); }
-.launch { background: var(--terra-soft); border-bottom-color: var(--terra-soft); }
-.launch strong, .launch a { color: var(--terra-text); }
+.announce { background: var(--terra-soft); border-bottom-color: var(--terra-soft); }
+.announce strong, .announce a { color: var(--terra-text); }
 .why-item h3::before { background: var(--terra); box-shadow: 0 0 0 4px var(--terra-soft); }
 .pay { color: var(--terra-text); border-color: var(--terra-text); }
 .ms-notif-icon { background: var(--screen-terra); }
@@ -843,11 +1007,12 @@ h3 {
 .btn:active { transform: scale(0.97); }
 
 @media (prefers-reduced-motion: no-preference) {
-  .live-dot::after { animation: live-ring 2.4s ease-out infinite; }
+  /* Deux pulsations (moins de 5 secondes), puis le point reste fixe. */
+  .live-dot::after { animation: live-ring 2.4s ease-out 2; }
 
   @supports (animation-timeline: view()) {
     .site-header { animation: header-shadow linear both; animation-timeline: scroll(root); animation-range: 0px 120px; }
-    .section-head, .why-item, .offer, .suivi, .fine, .about > *, .faq details, .option, .cal-block {
+    .section-head, .why-item, .work, .pull, .offer, .suivi, .fine, .about > *, .faq details, .option, .cal-block {
       animation: reveal linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 70%;
@@ -973,15 +1138,16 @@ img { max-width: 100%; height: auto; }
             </div>
           </div>
         </div>
+        <button type="button" class="anim-toggle" id="anim-toggle" hidden><span class="anim-toggle-label">Mettre en pause</span><span class="sr-only"> l'animation</span></button>
         <figcaption>Vos visiteurs réservent seuls, même pendant vos séances.</figcaption>
       </figure>
     </div>
   </section>
 
-  <section class="launch" aria-label="Offre de lancement">
+  <section class="announce" aria-label="Mini-audit gratuit">
     <div class="wrap">
-      <p><span class="live-dot" aria-hidden="true"></span><strong>Offre de lancement</strong> · La formule Essentiel à 190&nbsp;€ au lieu de 390&nbsp;€ pour mes 2 premiers clients, en échange d'un témoignage une fois le site en ligne.</p>
-      <a href="#contact">Profiter de l'offre</a>
+      <p><strong>Mini-audit gratuit</strong> · Vous avez déjà un site&nbsp;? Je vous envoie les 5 corrections prioritaires&nbsp;: conformité, mobile, réservation.</p>
+      <a href="mailto:contact.cabiclair@gmail.com?subject=Mini-audit%20gratuit&amp;body=Bonjour%2C%0A%0AVoici%20l%27adresse%20de%20mon%20site%20%3A%20">Demander mon mini-audit</a>
     </div>
   </section>
 
@@ -994,11 +1160,11 @@ img { max-width: 100%; height: auto; }
       <div class="why">
         <div class="why-item">
           <h3>Fait par un praticien</h3>
-          <p>Je reçois moi-même des clients. Je sais ce qu'une personne hésitante veut lire avant de réserver : le déroulé d'une séance, sa durée, son tarif, la confidentialité.</p>
+          <p>Je reçois moi-même des clients. Je sais ce qu'une personne hésitante veut lire avant de réserver&nbsp;: le déroulé d'une séance, sa durée, son tarif, la confidentialité.</p>
         </div>
         <div class="why-item">
           <h3>Pensé pour le rendez-vous</h3>
-          <p>Votre agenda intégré au site, l'appel découverte, la fiche Google : chaque page mène vers un rendez-vous.</p>
+          <p>Votre agenda intégré au site, l'appel découverte, la fiche Google&nbsp;: chaque page mène vers un rendez-vous.</p>
         </div>
         <div class="why-item">
           <h3>Conforme dès le départ</h3>
@@ -1006,8 +1172,43 @@ img { max-width: 100%; height: auto; }
         </div>
         <div class="why-item">
           <h3>À votre nom, sans abonnement</h3>
-          <p>Le domaine et les comptes vous appartiennent. L'hébergement est gratuit : seul le nom de domaine se renouvelle, autour de 10&nbsp;€ par an.</p>
+          <p>Le domaine et les comptes vous appartiennent. L'hébergement est gratuit&nbsp;: seul le nom de domaine se renouvelle, autour de 10&nbsp;€ par an.</p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section testimonial" id="temoignage" aria-labelledby="temoignage-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Témoignage</p>
+        <h2 id="temoignage-title">Ce qu’en dit Sandrine</h2>
+      </div>
+      <div class="testimonial-grid">
+        <div class="pull">
+          <figure class="pull-fig">
+            <blockquote>
+              <p class="pull-quote">«&nbsp;C’est une personne à l’écoute, qui prend le temps de comprendre vos envies et votre univers pour créer un site qui vous ressemble vraiment.&nbsp;»</p>
+            </blockquote>
+            <figcaption class="who"><span class="avatar" aria-hidden="true">S</span><span class="who-text"><span class="who-name">Sandrine H.</span><span class="who-role">Hypnothérapeute à Rombas</span></span></figcaption>
+          </figure>
+          <details class="pull-more">
+            <summary>Lire tout le témoignage</summary>
+            <blockquote class="pull-full">
+              <p>C’est Corentin qui a réalisé tout ce beau travail et je tenais vraiment à le mettre à l’honneur. C’est une personne à l’écoute, qui prend le temps de comprendre vos envies et votre univers pour créer un site qui vous ressemble vraiment. Il travaille avec beaucoup de patience, de sérieux et de professionnalisme.</p>
+              <p>Je suis ravie du résultat et je le remercie encore pour son investissement et la qualité de son travail.</p>
+              <p>Alors, si vous avez besoin de créer ou de refaire votre site internet, je vous le recommande sans hésitation. N’hésitez pas à aller voir ce qu’il a réalisé pour moi.</p>
+            </blockquote>
+          </details>
+        </div>
+        <article class="work" aria-labelledby="work-title">
+          <div class="work-text">
+            <p class="eyebrow">Dernière réalisation</p>
+            <h3 id="work-title">Au Coeur de Soi, hypnothérapeute à Rombas</h3>
+            <p class="work-desc">Refonte complète du site&nbsp;: approche, accompagnements, déroulé et tarif des séances, avis Google, questions fréquentes et prise de rendez-vous en ligne.</p>
+          </div>
+          <a class="btn btn-outline" href="https://aucoeurdesoi57.com" target="_blank" rel="noopener">Voir le site<span class="sr-only"> d’Au Coeur de Soi (nouvel onglet)</span></a>
+        </article>
       </div>
     </div>
   </section>
@@ -1017,7 +1218,7 @@ img { max-width: 100%; height: auto; }
       <div class="section-head">
         <p class="eyebrow">Offres</p>
         <h2>Deux formules, et un suivi si vous le souhaitez</h2>
-        <p>Tarifs de lancement, payables en 2 fois sans frais : la moitié à la signature, le solde à la mise en ligne.</p>
+        <p>Payables en 2 fois sans frais&nbsp;: la moitié à la signature, le solde à la mise en ligne.</p>
       </div>
       <div class="offers">
         <article class="offer" aria-labelledby="offre-essentiel">
@@ -1029,8 +1230,8 @@ img { max-width: 100%; height: auto; }
             <span class="price-amount">390&nbsp;€</span>
             <span class="price-meta">Site d'une page · 2 à 3 semaines</span>
           </div>
-          <ul class="includes">
-            <li>Une page complète : accroche, approche, déroulé d'une séance, accompagnements, tarifs, à propos, questions, contact</li>
+          <ul class="includes" role="list">
+            <li>Une page complète&nbsp;: accroche, approche, déroulé d'une séance, accompagnements, tarifs, à propos, questions, contact</li>
             <li>Des textes rédigés à partir d'un questionnaire, sans allégation de santé</li>
             <li>Votre agenda de réservation intégré à la page (Cal.com, gratuit), ou un lien vers votre outil actuel</li>
             <li>Votre fiche Google reliée au site</li>
@@ -1049,11 +1250,11 @@ img { max-width: 100%; height: auto; }
             <span class="price-amount">690&nbsp;€</span>
             <span class="price-meta">Jusqu'à 5 pages · 3 à 5 semaines</span>
           </div>
-          <ul class="includes">
-            <li class="includes-intro">Tout l'Essentiel, et en plus :</li>
-            <li>Une page par accompagnement ou par public : stress, sommeil, tabac, enfants</li>
+          <ul class="includes" role="list">
+            <li class="includes-intro">Tout l'Essentiel, et en plus&nbsp;:</li>
+            <li>Une page par accompagnement ou par public&nbsp;: stress, sommeil, tabac, enfants</li>
             <li>Des textes écrits après un entretien de 45 minutes</li>
-            <li>Le référencement local : titres par problématique et par ville, Search Console</li>
+            <li>Le référencement local&nbsp;: titres par problématique et par ville, Search Console</li>
             <li>3 mois de Suivi offerts</li>
           </ul>
           <a class="btn btn-outline" href="#contact">Choisir le Cabinet</a>
@@ -1064,7 +1265,7 @@ img { max-width: 100%; height: auto; }
         <p>Vos petites modifications (tarif, horaires, congés, photo), la surveillance du site et du domaine, une réponse sous 72 h. Trois mois minimum, puis sans engagement.</p>
       </div>
       <div class="fine">
-        <p>En option : page supplémentaire 80&nbsp;€ · email pro sur votre domaine 60&nbsp;€ · modification à l'unité 45&nbsp;€.</p>
+        <p>En option&nbsp;: page supplémentaire 80&nbsp;€ · email pro sur votre domaine 60&nbsp;€ · modification à l'unité 45&nbsp;€.</p>
         <p>Prix nets, TVA non applicable (art. 293 B du CGI). Le nom de domaine reste à votre charge.</p>
       </div>
     </div>
@@ -1077,7 +1278,7 @@ img { max-width: 100%; height: auto; }
         <h2>Votre site en ligne en trois semaines</h2>
         <p>Pour l'Essentiel, dès réception de vos contenus. Le Cabinet demande 3 à 5 semaines.</p>
       </div>
-      <ol class="steps">
+      <ol class="steps" role="list">
         <li class="step">
           <div class="step-body">
             <p class="step-when">20 minutes, gratuit</p>
@@ -1123,12 +1324,12 @@ img { max-width: 100%; height: auto; }
         <p class="eyebrow">Réglementation</p>
         <h2>Un site conforme, sans allégation de santé</h2>
         <p>Les sites de praticiens sont contrôlés. Lors de sa campagne 2020-2021, la DGCCRF a relevé des anomalies dans 66&nbsp;% des 381 établissements de soins non conventionnels contrôlés.</p>
-        <p><a class="source-link" href="https://www.economie.gouv.fr/dgccrf/laction-de-la-dgccrf/les-enquetes/attention-aux-risques-des-pratiques-de-soins-non" target="_blank" rel="noopener">Lire l'enquête de la DGCCRF</a></p>
+        <p><a class="source-link" href="https://www.economie.gouv.fr/dgccrf/laction-de-la-dgccrf/les-enquetes/attention-aux-risques-des-pratiques-de-soins-non" target="_blank" rel="noopener">Lire l'enquête de la DGCCRF<span class="sr-only"> (nouvel onglet)</span></a></p>
       </div>
-      <ul class="checks">
+      <ul class="checks" role="list">
         <li>Mentions légales complètes et politique de confidentialité</li>
         <li>Aucune promesse de guérison ni de résultat garanti</li>
-        <li>Une mention claire : l'accompagnement ne remplace pas un suivi médical</li>
+        <li>Une mention claire&nbsp;: l'accompagnement ne remplace pas un suivi médical</li>
         <li>Vos titres et votre formation, exactement</li>
         <li>Aucun visuel médical qui entretient la confusion</li>
         <li>Des tarifs clairs et des témoignages authentiques</li>
@@ -1142,9 +1343,9 @@ img { max-width: 100%; height: auto; }
       <div class="about-text">
         <p class="eyebrow">Qui est derrière Cabiclair</p>
         <h2>Je m'appelle Corentin.</h2>
-        <p>Praticien en hypnose ericksonienne, je reçois en cabinet à Houilles. En créant mon propre site, j'ai vu tout ce qu'un praticien doit penser : le bon message, la réservation, les règles de communication.</p>
+        <p>Praticien en hypnose ericksonienne, je reçois en cabinet à Houilles. En créant mon propre site, j'ai vu tout ce qu'un praticien doit penser&nbsp;: le bon message, la réservation, les règles de communication.</p>
         <p>Avec Cabiclair, je crée des sites simples et conformes pour les praticiens qui s'installent, partout en France, à distance.</p>
-        <a href="https://corentinlehay.fr" target="_blank" rel="noopener">Voir le site de mon cabinet</a>
+        <a href="https://corentinlehay.fr" target="_blank" rel="noopener">Voir le site de mon cabinet<span class="sr-only"> (nouvel onglet)</span></a>
       </div>
     </div>
   </section>
@@ -1157,27 +1358,27 @@ img { max-width: 100%; height: auto; }
       </div>
       <div class="faq">
         <details>
-          <summary>Le nom de domaine et l'hébergement sont-ils compris ?</summary>
-          <p>Le nom de domaine est à votre nom et à votre charge, autour de 10&nbsp;€ par an. L'hébergement est gratuit : c'est le seul coût annuel de votre site.</p>
+          <summary>Le nom de domaine et l'hébergement sont-ils compris&nbsp;?</summary>
+          <p>Le nom de domaine est à votre nom et à votre charge, autour de 10&nbsp;€ par an. L'hébergement est gratuit&nbsp;: c'est le seul coût annuel de votre site.</p>
         </details>
         <details>
           <summary>Je n'ai ni logo ni photos professionnelles.</summary>
-          <p>Un portrait et une photo de votre cabinet suffisent. La palette et la typographie se choisissent ensemble ; la création d'un logo n'est pas comprise.</p>
+          <p>Un portrait et une photo de votre cabinet suffisent. La palette et la typographie se choisissent ensemble&nbsp;; la création d'un logo n'est pas comprise.</p>
         </details>
         <details>
-          <summary>Pourrai-je modifier mon site moi-même ?</summary>
+          <summary>Pourrai-je modifier mon site moi-même&nbsp;?</summary>
           <p>Le site est volontairement simple et sans maintenance. Pour un tarif, un horaire ou une fermeture, le Suivi s'en charge, ou une modification à l'unité à 45&nbsp;€.</p>
         </details>
         <details>
-          <summary>Comment se passe le paiement ?</summary>
-          <p>En 2 fois sans frais : la moitié à la signature, le solde avant la mise en ligne. Par exemple, 195&nbsp;€ puis 195&nbsp;€ pour la formule Essentiel.</p>
+          <summary>Comment se passe le paiement&nbsp;?</summary>
+          <p>En 2 fois sans frais&nbsp;: la moitié à la signature, le solde avant la mise en ligne. Par exemple, 195&nbsp;€ puis 195&nbsp;€ pour la formule Essentiel.</p>
         </details>
         <details>
           <summary>J'utilise déjà un outil de réservation.</summary>
-          <p>Le site renvoie vers votre outil actuel. Si vous n'en avez pas, je vous installe Cal.com, qui est gratuit : votre agenda s'affiche directement dans votre site, et vos visiteurs réservent sans le quitter.</p>
+          <p>Le site renvoie vers votre outil actuel. Si vous n'en avez pas, je vous installe Cal.com, qui est gratuit&nbsp;: votre agenda s'affiche directement dans votre site, et vos visiteurs réservent sans le quitter.</p>
         </details>
         <details>
-          <summary>Travaillez-vous seulement près de chez vous ?</summary>
+          <summary>Travaillez-vous seulement près de chez vous&nbsp;?</summary>
           <p>Non, tout se fait à distance, en visio et par message, partout en France.</p>
         </details>
       </div>
@@ -1196,19 +1397,20 @@ img { max-width: 100%; height: auto; }
           <p class="option-label">Par email</p>
           <div class="copy-row">
             <a class="addr" id="email-addr" href="mailto:contact.cabiclair@gmail.com">contact.cabiclair@gmail.com</a>
-            <button type="button" class="btn btn-outline btn-small" id="copy-email" data-copy="contact.cabiclair@gmail.com">Copier</button>
+            <button type="button" class="btn btn-outline btn-small" id="copy-email" data-copy="contact.cabiclair@gmail.com"><span class="copy-label">Copier</span><span class="sr-only"> (adresse email)</span></button>
           </div>
+          <p class="sr-only" id="copy-status" role="status"></p>
         </div>
         <div class="option">
           <p class="option-label">Par WhatsApp</p>
-          <a class="btn btn-outline" href="https://wa.me/33648418914?text=Bonjour%2C%20je%20souhaite%20un%20site%20pour%20mon%20cabinet." target="_blank" rel="noopener">Écrire sur WhatsApp</a>
+          <a class="btn btn-outline" href="https://wa.me/33648418914?text=Bonjour%2C%20je%20souhaite%20un%20site%20pour%20mon%20cabinet." target="_blank" rel="noopener">Écrire sur WhatsApp<span class="sr-only"> (nouvel onglet)</span></a>
           <p class="option-note">06 48 41 89 14</p>
         </div>
       </div>
       <div class="cal-block" id="reserver">
-        <p class="cal-title">Réservez votre appel de 20 minutes</p>
+        <h3 class="cal-title">Réservez votre appel de 20 minutes</h3>
         <div class="cal-frame" id="cal-inline"></div>
-        <p class="cal-fallback">Le calendrier ne s'affiche pas ? <a href="https://cal.com/corentinlehay/appeldecouvertecab" target="_blank" rel="noopener">Ouvrir la page de réservation</a></p>
+        <p class="cal-fallback">Le calendrier ne s'affiche pas&nbsp;? <a href="https://cal.com/corentinlehay/appeldecouvertecab" target="_blank" rel="noopener">Ouvrir la page de réservation<span class="sr-only"> (nouvel onglet)</span></a></p>
       </div>
     </div>
   </section>
@@ -1220,10 +1422,10 @@ img { max-width: 100%; height: auto; }
     <details class="legal">
       <summary>Mentions légales</summary>
       <div>
-        <p>Éditeur : Corentin Lehay, entrepreneur individuel, exerçant sous le nom Cabiclair. Siège : 24 avenue La Fontaine, 78600 Maisons-Laffitte. SIRET : 109 327 247 00010.</p>
-        <p>Contact : contact.cabiclair@gmail.com, 06 48 41 89 14. Directeur de la publication : Corentin Lehay.</p>
-        <p>Hébergement : Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, États-Unis.</p>
-        <p>Données personnelles : ce site ne dépose aucun cookie et ne collecte aucune donnée. Les prises de rendez-vous passent par Cal.com, qui applique sa propre politique de confidentialité.</p>
+        <p>Éditeur&nbsp;: Corentin Lehay, entrepreneur individuel, exerçant sous le nom Cabiclair. Siège&nbsp;: 24 avenue La Fontaine, 78600 Maisons-Laffitte. SIRET&nbsp;: 109 327 247 00010.</p>
+        <p>Contact&nbsp;: contact.cabiclair@gmail.com, 06 48 41 89 14. Directeur de la publication&nbsp;: Corentin Lehay.</p>
+        <p>Hébergement&nbsp;: Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, États-Unis.</p>
+        <p>Données personnelles&nbsp;: ce site ne dépose aucun cookie et ne collecte aucune donnée. Les prises de rendez-vous passent par Cal.com, qui applique sa propre politique de confidentialité.</p>
       </div>
     </details>
     <p>© 2026 Cabiclair</p>
@@ -1252,26 +1454,54 @@ img { max-width: 100%; height: auto; }
       e.preventDefault();
       if (target) target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
       else window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+      // Le focus suit le défilement : clavier et lecteurs d'écran continuent depuis la section atteinte.
+      var focusEl = target || document.getElementById("top");
+      if (focusEl) {
+        if (!focusEl.hasAttribute("tabindex")) focusEl.setAttribute("tabindex", "-1");
+        focusEl.focus({ preventScroll: true });
+      }
+    });
+  }
+
+  // Bouton pause de l'animation du téléphone (masqué si l'animation est déjà coupée par le réglage du système).
+  var scene = document.querySelector(".scene");
+  var animToggle = document.getElementById("anim-toggle");
+  if (scene && animToggle) {
+    var animLabel = animToggle.querySelector(".anim-toggle-label");
+    animToggle.hidden = false;
+    animToggle.addEventListener("click", function () {
+      var paused = scene.classList.toggle("is-paused");
+      animLabel.textContent = paused ? "Reprendre" : "Mettre en pause";
     });
   }
 
   var btn = document.getElementById("copy-email");
+  var btnLabel = btn.querySelector(".copy-label");
   var addr = document.getElementById("email-addr");
-  function reset() { setTimeout(function () { btn.textContent = "Copier"; }, 1800); }
+  var copyStatus = document.getElementById("copy-status");
+  // Annonce le résultat aux lecteurs d'écran (zone de statut invisible).
+  function announce(msg) {
+    copyStatus.textContent = "";
+    setTimeout(function () { copyStatus.textContent = msg; }, 60);
+    setTimeout(function () { copyStatus.textContent = ""; }, 4000);
+  }
+  function reset() { setTimeout(function () { btnLabel.textContent = "Copier"; }, 1800); }
   function selectAddr() {
     var range = document.createRange();
     range.selectNodeContents(addr);
     var sel = window.getSelection();
     sel.removeAllRanges();
     sel.addRange(range);
-    btn.textContent = "Sélectionné";
+    btnLabel.textContent = "Sélectionné";
+    announce("Adresse email sélectionnée, prête à être copiée.");
     reset();
   }
   btn.addEventListener("click", function () {
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(btn.getAttribute("data-copy")).then(function () {
-          btn.textContent = "Copié";
+          btnLabel.textContent = "Copié";
+          announce("Adresse email copiée.");
           reset();
         }, selectAddr);
       } else {
