@@ -1106,7 +1106,7 @@ img { max-width: 100%; height: auto; }
 <main id="top">
   <section class="hero">
     <div class="hero-film" aria-hidden="true">
-      <video class="film-video" muted loop playsinline preload="auto" poster="hero-band.jpg"><source src="hero-band.mp4" type="video/mp4"></video>
+      <video class="film-video" autoplay muted loop playsinline preload="auto" poster="hero-band.jpg"><source src="hero-band.mp4" type="video/mp4"></video>
     </div>
     <div class="wrap">
       <div class="hero-text">
@@ -1496,7 +1496,27 @@ img { max-width: 100%; height: auto; }
   var scene = document.querySelector(".scene");
   // Film de l'en-tête : lu en boucle, sans son ; image fixe si les animations sont coupées.
   var film = document.querySelector(".film-video");
-  if (film && !reduce) { var fp = film.play(); if (fp && fp.catch) fp.catch(function () {}); }
+  var filmHeld = false; // vrai quand la personne a mis l'animation en pause
+  function playFilm() {
+    if (!film || reduce || filmHeld || !film.paused) return;
+    film.muted = true;
+    var fp = film.play();
+    if (fp && fp.catch) fp.catch(function () {});
+  }
+  if (film) {
+    film.muted = true; film.defaultMuted = true;
+    if (reduce) { film.removeAttribute("autoplay"); film.pause(); }
+    else {
+      // Certains navigateurs refusent la lecture tant que la vidéo n'est pas chargée :
+      // on relance dès qu'elle est prête, au premier geste, et au retour sur l'onglet.
+      playFilm();
+      ["loadeddata", "canplay"].forEach(function (ev) { film.addEventListener(ev, playFilm); });
+      ["touchstart", "pointerdown", "scroll", "keydown"].forEach(function (ev) {
+        window.addEventListener(ev, playFilm, { passive: true, once: true });
+      });
+      document.addEventListener("visibilitychange", function () { if (!document.hidden) playFilm(); });
+    }
+  }
   var animToggle = document.getElementById("anim-toggle");
   if (scene && animToggle) {
     var animLabel = animToggle.querySelector(".anim-toggle-label");
@@ -1504,7 +1524,7 @@ img { max-width: 100%; height: auto; }
     animToggle.addEventListener("click", function () {
       var paused = scene.classList.toggle("is-paused");
       animLabel.textContent = paused ? "Reprendre" : "Mettre en pause";
-      if (film) { if (paused) film.pause(); else { var p = film.play(); if (p && p.catch) p.catch(function () {}); } }
+      if (film) { filmHeld = paused; if (paused) film.pause(); else playFilm(); }
     });
   }
 
