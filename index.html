@@ -270,7 +270,33 @@ html { scroll-padding-top: 116px; }
 }
 
 /* Ouverture */
-.hero { background: var(--sky); }
+.hero { background: var(--sky); position: relative; overflow: hidden; isolation: isolate; }
+.hero > .wrap { position: relative; z-index: 1; }
+
+/* Film de l'en-tête : un coucher de soleil dans les herbes hautes, sur toute la largeur.
+   Téléphone : bandeau en haut, qui se fond dans le bleu avant le texte.
+   Ordinateur : plein fond, un voile clair côté texte garde la lecture confortable. */
+.hero-film {
+  position: absolute; z-index: 0; top: 0; left: 0; right: 0;
+  height: clamp(230px, 64vw, 360px);
+  background: #2a2230 url("hero-band.jpg") center / cover no-repeat;
+}
+.hero-film video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+.hero-film::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(to bottom, rgba(220, 234, 247, 0) 55%, var(--sky) 100%);
+}
+section.hero > .wrap { padding-top: calc(clamp(230px, 64vw, 360px) - 6px); }
+@media (min-width: 900px) {
+  .hero-film { bottom: 0; height: auto; }
+  .hero-film video { object-position: 28% 50%; }
+  .hero-film::after {
+    background: linear-gradient(90deg,
+      #EEF4FA 0%, rgba(238, 244, 250, 0.95) 34%, rgba(238, 244, 250, 0.74) 46%, rgba(238, 244, 250, 0) 62%);
+  }
+  section.hero > .wrap { padding-top: 84px; }
+  .hero .scene figcaption { color: #fff; text-shadow: 0 1px 12px rgba(0, 0, 0, 0.45); }
+}
 .hero .wrap {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -1079,6 +1105,9 @@ img { max-width: 100%; height: auto; }
 
 <main id="top">
   <section class="hero">
+    <div class="hero-film" aria-hidden="true">
+      <video class="film-video" muted loop playsinline preload="auto" poster="hero-band.jpg"><source src="hero-band.mp4" type="video/mp4"></video>
+    </div>
     <div class="wrap">
       <div class="hero-text">
         <p class="eyebrow">Sites internet pour praticiens bien-être</p>
@@ -1465,6 +1494,9 @@ img { max-width: 100%; height: auto; }
 
   // Bouton pause de l'animation du téléphone (masqué si l'animation est déjà coupée par le réglage du système).
   var scene = document.querySelector(".scene");
+  // Film de l'en-tête : lu en boucle, sans son ; image fixe si les animations sont coupées.
+  var film = document.querySelector(".film-video");
+  if (film && !reduce) { var fp = film.play(); if (fp && fp.catch) fp.catch(function () {}); }
   var animToggle = document.getElementById("anim-toggle");
   if (scene && animToggle) {
     var animLabel = animToggle.querySelector(".anim-toggle-label");
@@ -1472,6 +1504,7 @@ img { max-width: 100%; height: auto; }
     animToggle.addEventListener("click", function () {
       var paused = scene.classList.toggle("is-paused");
       animLabel.textContent = paused ? "Reprendre" : "Mettre en pause";
+      if (film) { if (paused) film.pause(); else { var p = film.play(); if (p && p.catch) p.catch(function () {}); } }
     });
   }
 
