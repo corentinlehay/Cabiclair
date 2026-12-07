@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Monogramme Cabiclair</title>
+  <desc id="desc">Un C ivoire et un point argile sur fond charbon.</desc>
+  <rect width="1000" height="1000" fill="#211D1D"/>
+  <circle cx="500" cy="500" r="392" fill="none" stroke="#6B5C58" stroke-width="3"/>
+  <circle cx="500" cy="500" r="366" fill="none" stroke="#F3ECE4" stroke-opacity=".08" stroke-width="1.5"/>
+  <text x="500" y="682" text-anchor="middle" fill="#F3ECE4"
+        font-family="Georgia, 'Times New Roman', serif" font-size="565"
+        letter-spacing="-26">C</text>
+  <circle cx="576" cy="522" r="31" fill="#C69283"/>
+</svg>

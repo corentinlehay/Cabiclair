@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="84" viewBox="0 0 480 84" role="img" aria-labelledby="title desc">
+  <title id="title">Signature e-mail Cabiclair</title>
+  <desc id="desc">Signature e-mail compacte avec le téléphone et l’adresse e-mail de Cabiclair.</desc>
+  <circle cx="42" cy="42" r="28" fill="#36302F"/>
+  <text x="42" y="53" text-anchor="middle" fill="#F3ECE4"
+        font-family="Georgia, 'Times New Roman', serif" font-size="39"
+        letter-spacing="-2.5">C</text>
+  <circle cx="46" cy="43" r="2.8" fill="#C69283"/>
+  <text x="82" y="42" fill="#211D1D"
+        font-family="Georgia, 'Times New Roman', serif" font-size="34"
+        letter-spacing="-1.5">Cabi<tspan fill="#8C594D" font-style="italic">clair</tspan></text>
+  <text x="84" y="66" fill="#36302F"
+        font-family="Arial, Helvetica, sans-serif" font-size="13"
+        letter-spacing=".12">06 48 41 89 14<tspan fill="#C69283" dx="9">·</tspan><tspan fill="#6B5C58" dx="9">contact.cabiclair@gmail.com</tspan></text>
+</svg>
