@@ -5,9 +5,10 @@ import { Divider, StudioButtonLink, StudioGrid, StudioLink } from '@/components/
 export function RealisationHomeSection() {
   return (
     <>
-      <section id="realisation" className="section" aria-labelledby="work-title">
+      {/* Suit directement les formules, sur le même fond : un filet remplace l'espace d'une section entière. */}
+      <section id="realisation" className="section !pt-0" aria-labelledby="work-title">
         <div className="wrap">
-          <div className="flex flex-wrap items-end justify-between gap-4">
+          <div className="flex flex-wrap items-end justify-between gap-4 border-t border-[hsl(var(--hairline-light))] pt-[clamp(3rem,7vw,5.5rem)]">
             <p className="eyebrow reveal">Dernière réalisation</p>
             <StudioLink href="/realisations" className="reveal text-sm font-semibold text-[hsl(var(--ink))]">
               Voir les réalisations et démonstrateurs <ArrowRight size={15} aria-hidden />
