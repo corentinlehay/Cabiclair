@@ -12,7 +12,7 @@ export function Footer() {
         <Divider accent className="mt-10 md:mt-14" />
         <StudioGrid className="pt-8">
           <div className="md:col-span-6">
-            <EditorialLabel>Studio web</EditorialLabel>
+            <EditorialLabel>Sites pour praticiens</EditorialLabel>
             <p className="mt-4 max-w-md leading-relaxed text-[hsl(var(--ink-body-on-dark))]">
               Cabiclair · Corentin Lehay, entrepreneur individuel · Sites internet pour praticiens bien-être
             </p>

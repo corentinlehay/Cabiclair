@@ -6,31 +6,28 @@ export interface WhyItem {
 export const HERO_COPY = {
   founderName: 'Corentin Lehay',
   founderRole: 'Praticien en hypnose à Houilles',
-  founderPhoto: 'corentin-portrait.webp',
-  titleMain: 'Votre univers mérite mieux ',
-  titleAccent: "qu'un simple site internet.",
+  founderPhoto: 'corentin-avatar.webp',
+  titleMain: 'Un site qui rassure, ',
+  titleAccent: 'un agenda qui se remplit.',
   intro:
-    "Cabiclair accompagne les professionnels du soin, du bien-être et de l'accompagnement : hypnothérapeutes, psychologues, sophrologues, naturopathes, coachs, kinésithérapeutes, ostéopathes, etc. Des sites sur mesure, clairs, conformes et pensés pour faciliter la prise de rendez-vous.",
+    "Je crée les sites des praticiens qui s'installent en hypnose, sophrologie, naturopathie ou coaching. Des sites simples, conformes et entièrement à votre nom.",
   primaryCta: 'Réserver un appel découverte',
-  secondaryCta: 'Découvrir les expertises',
+  secondaryCta: 'Voir les formules',
   deliveryPrefix: 'Dernier site livré : ',
   deliveryLinkLabel: 'Au Coeur de Soi, hypnothérapeute à Rombas',
 } as const;
 
 export const DISCIPLINES: readonly string[] = [
   'Hypnothérapeutes',
-  'Psychologues',
   'Sophrologues',
   'Naturopathes',
   'Coachs',
-  'Kinésithérapeutes',
-  'Ostéopathes',
-  'Et autres métiers du soin',
+  'Et autres praticiens bien-être',
 ];
 
 export const MANIFESTO_COPY = {
-  eyebrow: 'Le studio bien-être',
-  title: 'Un regard de praticien, une exigence de studio digital.',
+  eyebrow: 'Pourquoi Cabiclair',
+  title: "Un site pensé par quelqu'un qui reçoit aussi en cabinet.",
   lead:
     "Avant de prendre rendez-vous, un visiteur cherche un cadre rassurant, une parole juste et un parcours simple. Chaque projet est conçu sur mesure autour de votre pratique réelle, sans modèle générique.",
 } as const;

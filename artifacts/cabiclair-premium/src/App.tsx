@@ -26,7 +26,7 @@ function App({ ssrPath }: AppProps) {
           <Route path="/expertises" component={ExpertisesPage} />
           <Route path="/realisations" component={RealisationsPage} />
           <Route path="/approche" component={ApprochePage} />
-          <Route path="/studio" component={StudioPage} />
+          <Route path="/a-propos" component={StudioPage} />
           <Route path="/contact" component={ContactPage} />
           <Route component={NotFoundPage} />
         </Switch>

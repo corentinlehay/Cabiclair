@@ -47,13 +47,13 @@ function UniverseVisual({
         style={{ borderColor: 'rgba(27, 32, 40, 0.16)', background: '#F0EBE2' }}
       >
         <div className="flex items-center justify-between text-xs uppercase tracking-widest" style={{ color: accent }}>
-          <span>01 · Cadre</span>
-          <span>50 min</span>
+          <span>01 · Respiration</span>
+          <span>1 h</span>
         </div>
         <div className="grid gap-3">
           <div className="h-px w-full" style={{ background: accent, opacity: 0.45 }} />
           <p className="text-2xl font-semibold leading-tight tracking-tight" style={{ color: ink }}>
-            Écoute clinique, régularité et confidentialité.
+            Respirer, relâcher, retrouver un rythme à soi.
           </p>
           <div className="h-px w-16" style={{ background: accent }} />
         </div>
@@ -221,7 +221,7 @@ export function DemonstratorsShowcase({ compactHeader = false }: { compactHeader
                 className="flex items-center justify-between gap-3 border-b px-4 py-2.5"
                 style={{ backgroundColor: theme.barBg, borderColor: theme.border }}
               >
-                <div className="flex items-center gap-2">
+                <div className="flex min-w-0 items-center gap-2">
                   <span className="h-2.5 w-2.5 rounded-full opacity-35" style={{ backgroundColor: theme.ink }} />
                   <span className="h-2.5 w-2.5 rounded-full opacity-35" style={{ backgroundColor: theme.ink }} />
                   <span className="h-2.5 w-2.5 rounded-full opacity-35" style={{ backgroundColor: theme.ink }} />
@@ -229,7 +229,7 @@ export function DemonstratorsShowcase({ compactHeader = false }: { compactHeader
                     {universe.domain}
                   </span>
                 </div>
-                <span className="text-xs font-medium" style={{ color: theme.muted }}>
+                <span className="hidden shrink-0 text-xs font-medium sm:inline" style={{ color: theme.muted }}>
                   Univers fictif · {universe.discipline}
                 </span>
               </div>

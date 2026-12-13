@@ -5,11 +5,11 @@ import { StudioGrid, Surface } from '@/components/ui-studio';
 export function DisciplinesStrip() {
   return (
     <>
-      <Surface as="section" tone="anthracite" aria-label="Disciplines accompagnées" className="border-y border-[hsl(var(--hairline-dark))]">
+      <Surface as="section" tone="anthracite" aria-label="Praticiens accompagnés" className="border-y border-[hsl(var(--hairline-dark))]">
         <div className="wrap py-5">
           <StudioGrid className="items-center">
             <p className="text-[14px] text-[hsl(var(--ink-muted-on-dark))] md:col-span-3">
-              Pour les métiers du soin et de l'accompagnement
+              Pour les praticiens bien-être qui s'installent
             </p>
             <ul
               role="list"

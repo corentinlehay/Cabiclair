@@ -18,13 +18,13 @@ export function PageBanner({ eyebrow, title, accent, intro, titleId }: PageBanne
     >
       <div className="wrap relative">
         <span className="cab-banner__mark" aria-hidden>{(accent ?? title).trim().charAt(0)}</span>
-        <EditorialLabel className="reveal">{eyebrow}</EditorialLabel>
+        <EditorialLabel className="hero-rise">{eyebrow}</EditorialLabel>
         <StudioGrid className="mt-8 items-end">
-          <h1 id={titleId} className="cab-banner__title reveal max-w-[16ch] text-[clamp(2.6rem,7vw,5.8rem)] md:col-span-8">
+          <h1 id={titleId} className="cab-banner__title hero-rise max-w-[16ch] text-[clamp(2.6rem,7vw,5.8rem)] md:col-span-8">
             {title}
             {accent ? <span className="lueur">{accent}</span> : null}
           </h1>
-          <div className="reveal md:col-span-4">
+          <div className="hero-rise md:col-span-4">
             <Divider accent className="mb-6 hidden md:block" />
             <p className="cab-banner__intro max-w-2xl text-lg leading-relaxed">{intro}</p>
           </div>

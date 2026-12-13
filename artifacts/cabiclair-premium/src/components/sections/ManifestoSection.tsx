@@ -17,8 +17,8 @@ export function ManifestoSection() {
               {MANIFESTO_COPY.lead}
             </p>
             <div className="mt-5">
-              <StudioLink href="/studio" className="text-sm font-semibold text-[hsl(var(--ink))]">
-                Découvrir le studio <ArrowUpRight size={15} aria-hidden />
+              <StudioLink href="/a-propos" className="text-sm font-semibold text-[hsl(var(--ink))]">
+                Qui est derrière Cabiclair <ArrowUpRight size={15} aria-hidden />
               </StudioLink>
             </div>
           </div>

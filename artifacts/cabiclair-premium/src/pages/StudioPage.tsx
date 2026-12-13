@@ -7,10 +7,10 @@ export default function StudioPage() {
   return (
     <>
       <PageBanner
-        eyebrow="Le studio"
+        eyebrow="À propos"
         title="Conçu depuis un vrai cabinet "
         accent="d'hypnose."
-        intro="Cabiclair est fondé par Corentin Lehay, praticien à Houilles, pour accompagner les professionnels du soin, du bien-être et de l'accompagnement, avec un regard de terrain."
+        intro="Derrière Cabiclair, une seule personne : Corentin Lehay, praticien en hypnose à Houilles, qui crée les sites des praticiens bien-être avec le regard de quelqu'un qui reçoit aussi en cabinet."
         titleId="studio-page-title"
       />
 
@@ -63,7 +63,7 @@ export default function StudioPage() {
 
       <section className="section bg-[hsl(var(--ivory-2))]" aria-labelledby="principles-title">
         <div className="wrap">
-          <p className="eyebrow reveal">Engagements du studio</p>
+          <p className="eyebrow reveal">Mes engagements</p>
           <h2 id="principles-title" className="h2 reveal mt-6 max-w-[18ch]">
             Une exigence simple, au service de votre pratique
           </h2>

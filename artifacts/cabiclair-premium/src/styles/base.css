@@ -29,6 +29,8 @@ body::after {
 .lueur { color: hsl(var(--lueur-text)); }
 .display .lueur { color: inherit; }
 .section { padding-block: clamp(4.5rem, 11vw, 9rem); position: relative; }
+/* L'en-tête est sombre sur toutes les pages : « clair » prend la terre cuite claire, lisible sur charbon. */
+.cab-header { --lueur-text: var(--lueur); }
 .dark-band { --lueur-text: var(--lueur); background: hsl(var(--ink)); color: hsl(var(--ivory)); }
 .anthra-band { --lueur-text: var(--lueur); background: hsl(var(--anthracite)); color: hsl(var(--ivory)); }
 .rule { border-top: 1px solid currentColor; opacity: .18; }
@@ -49,6 +51,10 @@ body::after {
 .reveal { opacity: 0; transform: translateY(18px); transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); }
 .reveal.in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } }
+/* En-tête de page : visible dès le premier affichage (le texte est l'élément mesuré par Google), seul le léger glissement est animé. */
+.hero-rise { animation: hero-rise .9s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes hero-rise { from { transform: translateY(18px); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .hero-rise { animation: none; } }
 
 details > summary { list-style: none; cursor: pointer; }
 details > summary::-webkit-details-marker { display: none; }

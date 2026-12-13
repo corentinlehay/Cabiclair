@@ -31,7 +31,7 @@ export function Header() {
   const mobileItems = [{ path: '/', navLabel: 'Accueil' }, ...NAV_ROUTES];
 
   return (
-    <header className="cab-header fixed inset-x-0 top-0 z-50 border-b border-[hsl(var(--ivory)/.1)] bg-[hsl(var(--ink)/.86)] text-[hsl(var(--ivory))] backdrop-blur-md">
+    <header className="cab-header fixed inset-x-0 top-0 z-50 border-b border-[hsl(var(--ivory)/.1)] bg-[hsl(var(--ink)/.92)] text-[hsl(var(--ivory))] backdrop-blur-md">
       <div className="wrap flex h-16 items-center justify-between gap-4">
         <Link
           href="/"
@@ -41,7 +41,7 @@ export function Header() {
           onClick={() => setOpen(false)}
         >
           <span>Cabi<span className="lueur">clair</span></span>
-          <span className="cab-header__descriptor hidden xl:inline" aria-hidden>Studio web</span>
+          <span className="cab-header__descriptor hidden xl:inline" aria-hidden>Sites pour praticiens</span>
         </Link>
 
         <nav aria-label="Navigation principale" className="cab-header__nav hidden md:block">

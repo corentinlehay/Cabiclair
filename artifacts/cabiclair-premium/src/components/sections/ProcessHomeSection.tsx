@@ -23,7 +23,7 @@ export function ProcessHomeSection({ showDetailLink = true }: Props) {
             {showDetailLink && (
               <div className="mt-4">
                 <StudioLink href="/approche" className="text-sm font-semibold text-[hsl(var(--ivory))]">
-                  Découvrir notre approche en détail <ArrowRight size={15} aria-hidden />
+                  Voir la méthode en détail <ArrowRight size={15} aria-hidden />
                 </StudioLink>
               </div>
             )}

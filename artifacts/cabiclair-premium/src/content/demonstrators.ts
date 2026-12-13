@@ -1,4 +1,4 @@
-export type DemonstratorId = 'hypno' | 'psycho' | 'naturo';
+export type DemonstratorId = 'hypno' | 'sophro' | 'naturo';
 
 export interface DemonstratorUniverse {
   id: DemonstratorId;
@@ -86,32 +86,32 @@ export const DEMONSTRATORS: readonly DemonstratorUniverse[] = [
     },
   },
   {
-    id: 'psycho',
-    discipline: 'Psychologie',
+    id: 'sophro',
+    discipline: 'Sophrologie',
     directionLabel: 'Éditorial structuré & lumineux',
     brand: 'Cabinet Moreau',
-    practitioner: 'Claire Moreau · Psychologue fictive · Ville imaginaire',
+    practitioner: 'Claire Moreau · Sophrologue fictive · Ville imaginaire',
     domain: 'site-fictif · cabinet-moreau.exemple',
-    tagline: 'Psychologie clinique · Adultes & jeunes adultes',
-    headline: 'Un cadre clair pour ',
-    headlineAccent: 'déposer et comprendre.',
+    tagline: 'Sophrologie · Adultes & adolescents',
+    headline: 'Un temps pour ',
+    headlineAccent: 'respirer et se poser.',
     intro:
-      "Des consultations individuelles dans un espace neutre, confidentiel et régulier, pour traverser une période difficile ou mieux se connaître.",
+      "Des séances individuelles pour apprendre à se détendre, préparer un examen ou traverser une période chargée, avec des exercices simples à refaire chez soi.",
     cta: 'Consulter les créneaux',
-    badge: 'Consultation 50 min · Secret professionnel',
-    tags: ['Épuisement', 'Anxiété', 'Relations', 'Parcours de vie'],
-    stepsTitle: 'Le cadre des consultations',
+    badge: 'Séance 1 h · Cabinet ou visio',
+    tags: ['Détente', 'Sommeil', 'Examens', 'Confiance'],
+    stepsTitle: "Le déroulé d'une séance",
     steps: [
-      { title: 'Première rencontre', detail: 'Faire le point sur votre situation actuelle et vérifier ensemble si ce cadre vous convient.' },
-      { title: 'Rythme convenu', detail: 'Hebdomadaire ou bimensuel, réévalué librement selon votre évolution.' },
-      { title: 'Cadre déontologique', detail: 'Confidentialité stricte, écoute sans jugement et clarté des modalités.' },
+      { title: 'Échange', detail: 'Faire le point sur ce que vous vivez en ce moment et sur ce que vous attendez des séances.' },
+      { title: 'Pratique', detail: 'Respiration, détente musculaire et visualisation, guidées pas à pas.' },
+      { title: 'Retour', detail: 'Mettre des mots sur ce que vous avez ressenti, et repartir avec un exercice à refaire chez vous.' },
     ],
     prices: [
-      { title: 'Consultation individuelle', detail: '50 min · cabinet ou téléconsultation', price: '70\u00a0€' },
-      { title: 'Facture mutuelle', detail: 'Remise sur demande après chaque séance', price: 'Incluse' },
+      { title: 'Séance individuelle', detail: '1 h · cabinet ou visio', price: '60\u00a0€' },
+      { title: 'Appel découverte', detail: '15 min · par téléphone', price: 'Offert' },
     ],
-    bookingNote: 'Consultation de 50 min · créneaux fictifs de démonstration',
-    disclaimer: 'Claire Moreau est un personnage fictif · Démonstration de mise en page · Mentions légales',
+    bookingNote: 'Séance de 1 h · créneaux fictifs de démonstration',
+    disclaimer: 'Claire Moreau est un personnage fictif · La sophrologie ne remplace pas un suivi médical · Mentions légales',
     theme: {
       canvasBg: '#FAF7F2',
       surfaceBg: '#F0EBE2',

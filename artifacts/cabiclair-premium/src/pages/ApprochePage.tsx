@@ -8,7 +8,7 @@ export default function ApprochePage() {
   return (
     <>
       <PageBanner
-        eyebrow="Notre approche"
+        eyebrow="Approche"
         title="Une méthode calme, lisible et "
         accent="sans surprise."
         intro="Cinq étapes précises sur une à deux semaines, deux séries de retours incluses et une conformité réglementaire intégrée dès la rédaction."

@@ -3,7 +3,7 @@ export type RouteId =
   | 'expertises'
   | 'realisations'
   | 'approche'
-  | 'studio'
+  | 'a-propos'
   | 'contact';
 
 export interface RouteMeta {
@@ -25,9 +25,9 @@ export const ROUTES: RouteMeta[] = [
     path: '/',
     navLabel: 'Accueil',
     showInNav: false,
-    title: 'Cabiclair · Sites internet pour professionnels du soin',
+    title: 'Cabiclair · Sites internet pour praticiens bien-être',
     description:
-      "Sites internet pour professionnels du soin et du bien-être : hypnothérapeutes, psychologues, kinésithérapeutes, ostéopathes, etc. Simples, conformes et à votre nom.",
+      "Sites internet pour praticiens bien-être qui s'installent : simples, conformes et à votre nom. Essentiel 390 €, Cabinet 690 €, paiement en 2 fois sans frais.",
     canonical: `${SITE_ORIGIN}/`,
     ogType: 'website',
   },
@@ -38,7 +38,7 @@ export const ROUTES: RouteMeta[] = [
     showInNav: true,
     title: 'Expertises & offres · Cabiclair',
     description:
-      'Formules Essentiel (390 €) et Cabinet (690 €), conformité sans allégation de santé, réservation intégrée et suivi pour professionnels du soin, du bien-être et de l’accompagnement.',
+      'Formules Essentiel (390 €) et Cabinet (690 €), conformité sans allégation de santé, réservation intégrée et suivi pour praticiens bien-être.',
     canonical: `${SITE_ORIGIN}/expertises/`,
     ogType: 'website',
   },
@@ -49,7 +49,7 @@ export const ROUTES: RouteMeta[] = [
     showInNav: true,
     title: 'Réalisations & démonstration · Cabiclair',
     description:
-      'Découvrez la réalisation Au Cœur de Soi (hypnothérapeute à Rombas), le témoignage de Sandrine H. et notre démonstration interactive de site de praticien.',
+      'Découvrez la réalisation Au Cœur de Soi (hypnothérapeute à Rombas), le témoignage de Sandrine H. et trois démonstrations interactives de sites de praticiens.',
     canonical: `${SITE_ORIGIN}/realisations/`,
     ogType: 'website',
   },
@@ -58,21 +58,21 @@ export const ROUTES: RouteMeta[] = [
     path: '/approche',
     navLabel: 'Approche',
     showInNav: true,
-    title: 'Notre approche · Cabiclair',
+    title: 'Approche et méthode · Cabiclair',
     description:
       'Méthode en 5 étapes pour mettre votre site en ligne en 1 à 2 semaines, conformité réglementaire et réponses aux questions fréquentes.',
     canonical: `${SITE_ORIGIN}/approche/`,
     ogType: 'website',
   },
   {
-    id: 'studio',
-    path: '/studio',
-    navLabel: 'Le studio',
+    id: 'a-propos',
+    path: '/a-propos',
+    navLabel: 'À propos',
     showInNav: true,
-    title: 'Le studio · Corentin Lehay · Cabiclair',
+    title: 'À propos · Corentin Lehay · Cabiclair',
     description:
-      'Derrière Cabiclair : Corentin Lehay, praticien en hypnose ericksonienne à Houilles, qui conçoit des sites simples et conformes pour professionnels du soin et du bien-être.',
-    canonical: `${SITE_ORIGIN}/studio/`,
+      'Derrière Cabiclair : Corentin Lehay, praticien en hypnose ericksonienne à Houilles, qui crée des sites simples et conformes pour les praticiens bien-être.',
+    canonical: `${SITE_ORIGIN}/a-propos/`,
     ogType: 'website',
   },
   {

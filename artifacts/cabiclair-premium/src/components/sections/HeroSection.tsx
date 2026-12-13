@@ -12,7 +12,7 @@ export function HeroSection() {
       <div className="cab-hero-ambient" aria-hidden="true" />
       <div className="wrap relative z-10 grid items-center gap-10 lg:grid-cols-[1.22fr_1fr]">
         <div>
-          <div className="cab-hero-signature reveal flex items-center gap-3" data-testid="hero-signature">
+          <div className="cab-hero-signature hero-rise flex items-center gap-3" data-testid="hero-signature">
             <img
               src={asset(HERO_COPY.founderPhoto)}
               alt=""
@@ -32,17 +32,17 @@ export function HeroSection() {
 
           <h1
             id="hero-title"
-            className="display reveal mt-7 max-w-[14ch] text-[clamp(2.85rem,7.2vw,6.4rem)]"
+            className="display hero-rise mt-7 max-w-[14ch] text-[clamp(2.85rem,7.2vw,6.4rem)]"
           >
             {HERO_COPY.titleMain}
             <span className="lueur">{HERO_COPY.titleAccent}</span>
           </h1>
 
-          <p className="cab-hero-intro reveal mt-7 max-w-xl text-lg leading-relaxed text-[hsl(42_20%_80%)]">
+          <p className="cab-hero-intro hero-rise mt-7 max-w-xl text-lg leading-relaxed text-[hsl(42_20%_80%)]">
             {HERO_COPY.intro}
           </p>
 
-          <div className="cab-hero-actions reveal mt-8 flex flex-wrap gap-3">
+          <div className="cab-hero-actions hero-rise mt-8 flex flex-wrap gap-3">
             <StudioButtonLink href="#reserver" tone="lueur" data-testid="link-hero-book">
               {HERO_COPY.primaryCta} <ArrowRight size={17} className="st-btn__icon" aria-hidden />
             </StudioButtonLink>
@@ -51,7 +51,7 @@ export function HeroSection() {
             </StudioButtonLink>
           </div>
 
-          <p className="cab-hero-delivery reveal mt-6 text-[15px] font-normal leading-relaxed text-[hsl(42_20%_66%)]">
+          <p className="cab-hero-delivery hero-rise mt-6 text-[15px] font-normal leading-relaxed text-[hsl(42_20%_66%)]">
             {HERO_COPY.deliveryPrefix}
             <a
               href={LINKS.realisation}
@@ -65,7 +65,7 @@ export function HeroSection() {
           </p>
         </div>
 
-        <div className="reveal mx-auto w-full max-w-[520px]">
+        <div className="hero-rise mx-auto w-full max-w-[520px]">
           <SculptureStage />
         </div>
       </div>

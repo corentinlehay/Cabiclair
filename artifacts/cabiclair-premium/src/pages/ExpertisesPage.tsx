@@ -10,9 +10,9 @@ export default function ExpertisesPage() {
     <>
       <PageBanner
         eyebrow="Expertises"
-        title="Des expériences digitales pensées pour les métiers du "
+        title="Des sites clairs et conformes pour les praticiens "
         accent="bien-être."
-        intro="Pour les professionnels du soin, du bien-être et de l'accompagnement : rédaction conforme, prise de rendez-vous intégrée et formules transparentes, sans abonnement caché."
+        intro="Pour les praticiens qui s'installent en hypnose, sophrologie, naturopathie ou coaching : rédaction conforme, prise de rendez-vous intégrée et formules transparentes, sans abonnement caché."
         titleId="expertises-page-title"
       />
       <DisciplinesStrip />
@@ -27,7 +27,7 @@ export default function ExpertisesPage() {
             <div className="reveal md:col-span-5">
               <Divider accent className="mb-5 hidden md:block" />
               <p className="leading-relaxed text-[hsl(var(--slate))]">
-                Chaque projet est conçu de bout en bout par le studio : architecture, mots, mise en page mobile, conformité et mise en ligne.
+                Je conçois chaque site de bout en bout : architecture, textes, mise en page mobile, conformité et mise en ligne.
               </p>
             </div>
           </StudioGrid>

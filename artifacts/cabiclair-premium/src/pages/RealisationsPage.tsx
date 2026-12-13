@@ -11,7 +11,7 @@ export default function RealisationsPage() {
         eyebrow="Réalisations"
         title="Du concret, jusqu'à la prise de "
         accent="rendez-vous."
-        intro="Étude de cas du dernier site livré à Rombas, témoignage de Sandrine H. et démonstrations interactives du studio."
+        intro="Étude de cas du dernier site livré à Rombas, témoignage de Sandrine H. et trois démonstrations de sites fictifs à parcourir."
         titleId="realisations-page-title"
       />
 
@@ -127,7 +127,7 @@ export default function RealisationsPage() {
           <div>
             <p className="eyebrow reveal !text-[hsl(var(--ink-muted-on-dark))]">Votre projet</p>
             <h2 id="realisations-cta-title" className="h2 reveal mt-5 max-w-[18ch]">
-              Imaginons l'univers digital de votre cabinet
+              Parlons du site de votre cabinet
             </h2>
           </div>
           <StudioButtonLink href="/contact" tone="lueur" className="reveal shrink-0">

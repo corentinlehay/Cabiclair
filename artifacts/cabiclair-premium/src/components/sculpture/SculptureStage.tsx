@@ -37,6 +37,8 @@ export default function SculptureStage() {
   const [failed, setFailed] = useState(false);
   const [visible, setVisible] = useState(false);
   const [entered, setEntered] = useState(false);
+  // La 3D ne se charge qu'au premier geste du visiteur : le dessin fixe identique occupe la place avant.
+  const [interacted, setInteracted] = useState(false);
   const [pageVisible, setPageVisible] = useState(true);
   const [paused, setPaused] = useState(false);
   const [reduced, setReduced] = useState(false);
@@ -49,6 +51,12 @@ export default function SculptureStage() {
     };
     upd();
     mq.addEventListener('change', upd);
+    const FIRST = ['pointermove', 'pointerdown', 'touchstart', 'wheel', 'keydown', 'scroll'] as const;
+    const onFirst = () => {
+      setInteracted(true);
+      FIRST.forEach((t) => window.removeEventListener(t, onFirst));
+    };
+    FIRST.forEach((t) => window.addEventListener(t, onFirst, { passive: true }));
     const vis = () => setPageVisible(!document.hidden);
     document.addEventListener('visibilitychange', vis);
     const onScroll = () => {
@@ -77,6 +85,7 @@ export default function SculptureStage() {
     }
     return () => {
       mq.removeEventListener('change', upd);
+      FIRST.forEach((t) => window.removeEventListener(t, onFirst));
       document.removeEventListener('visibilitychange', vis);
       window.removeEventListener('scroll', onScroll);
       io?.disconnect();
@@ -96,7 +105,7 @@ export default function SculptureStage() {
     pointer.current.y = 0;
   };
 
-  const use3D = webgl === true && entered && !reduced && !failed;
+  const use3D = webgl === true && entered && interacted && !reduced && !failed;
   const running = visible && pageVisible && !paused;
 
   return (

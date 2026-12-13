@@ -102,12 +102,16 @@ export default function Contact({ headingTag = 'h2' }: ContactProps) {
 
         <div id="reserver" className="mt-16 rounded-lg border border-[hsl(var(--ivory)/.16)] p-6 md:p-10">
           <div className="flex flex-wrap items-end justify-between gap-6">
-            <h3
-              className="text-[clamp(1.6rem,3.4vw,2.6rem)] font-semibold tracking-tight"
-              style={{ fontStretch: '85%' }}
-            >
-              {CONTACT_COPY.bookingTitle}
-            </h3>
+            {/* Sous la page Contact, le titre principal est un h1 : ce bloc passe alors en h2. */}
+            {headingTag === 'h1' ? (
+              <h2 className="text-[clamp(1.6rem,3.4vw,2.6rem)] font-semibold tracking-tight" style={{ fontStretch: '85%' }}>
+                {CONTACT_COPY.bookingTitle}
+              </h2>
+            ) : (
+              <h3 className="text-[clamp(1.6rem,3.4vw,2.6rem)] font-semibold tracking-tight" style={{ fontStretch: '85%' }}>
+                {CONTACT_COPY.bookingTitle}
+              </h3>
+            )}
             {!calOn && (
               <button type="button" onClick={openCal} className="btn btn-lueur" data-testid="button-load-cal">
                 <CalendarDays size={17} aria-hidden /> {CONTACT_COPY.bookingButton}

@@ -19,7 +19,7 @@ export function ExpertisesHomeSection({ contactHref = '#contact', showDetailLink
           <div className="reveal md:col-span-5">
             <Divider accent className="mb-5 hidden md:block" />
             <p className="leading-relaxed text-[hsl(var(--slate))]">
-              Payables en 2 fois sans frais&nbsp;: la moitié à la signature, le solde à la mise en ligne.
+              Payables en 2 fois sans frais&nbsp;: la moitié à la signature, le solde avant la mise en ligne.
             </p>
             {showDetailLink && (
               <div className="mt-4">

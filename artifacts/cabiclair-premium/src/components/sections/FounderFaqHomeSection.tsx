@@ -47,8 +47,8 @@ export function FounderFaqHomeSection() {
                   <ArrowUpRight size={15} aria-hidden />
                   <span className="sr-only"> (nouvel onglet)</span>
                 </a>
-                <StudioLink href="/studio" className="text-sm font-semibold text-[hsl(var(--slate))] hover:text-[hsl(var(--ink))]">
-                  À propos du studio <ArrowRight size={15} aria-hidden />
+                <StudioLink href="/a-propos" className="text-sm font-semibold text-[hsl(var(--slate))] hover:text-[hsl(var(--ink))]">
+                  En savoir plus <ArrowRight size={15} aria-hidden />
                 </StudioLink>
               </div>
             </div>
