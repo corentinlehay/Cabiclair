@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Affiches</title>
+<style>html,body{margin:0;background:#251f1b;overflow:hidden}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script type="module">
+// Outil de développement : rend une affiche fixe avec la scène de production.
+// /tools/poster.html?p=0&o=landscape&tier=high
+window.__poster = true;
+import { createCabinet } from '../src/scene.js';
+const Q = new URLSearchParams(location.search);
+const c = document.getElementById('c');
+c.style.width = innerWidth + 'px'; c.style.height = innerHeight + 'px';
+const cab = await createCabinet(c, { portrait: Q.get('o') === 'portrait', tier: Q.get('tier') || 'high', base: '/', dpr: +(Q.get('dpr') || 0) });
+cab.resize(innerWidth, innerHeight);
+cab.setProgress(+(Q.get('p') || 0), Q.has('sp') ? +Q.get('sp') : null);
+await cab.warm();
+cab.render(); cab.render();
+window.__ready = true;
+window.__shot = (type = 'image/png') => c.toDataURL(type);
+</script></body></html>
