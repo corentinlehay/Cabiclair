@@ -67,10 +67,10 @@ export default function SculptureStage() {
       if (!el) return;
       const r = el.getBoundingClientRect();
       const vh = window.innerHeight;
-      // 0 quand le centre de la sculpture arrive en bas de l'écran, 1 quand il atteint le milieu :
-      // les galets se rassemblent pendant qu'on les voit monter.
+      // 0 quand le centre de la sculpture est à 95 % de la hauteur de l'écran, 1 quand il atteint 35 % :
+      // les galets se rassemblent pendant qu'on les voit monter, et finissent un peu au-dessus du milieu.
       const centre = r.top + r.height / 2;
-      progress.current = Math.min(1, Math.max(0, (vh - centre) / (vh * 0.5)));
+      progress.current = Math.min(1, Math.max(0, (vh * 0.95 - centre) / (vh * 0.6)));
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
