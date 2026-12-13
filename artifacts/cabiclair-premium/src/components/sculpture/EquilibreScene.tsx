@@ -148,7 +148,8 @@ export default function EquilibreScene({ progress, pointer, animate, reduced }: 
   const group = useRef<THREE.Group>(null);
   const ringRef = useRef<THREE.Mesh>(null);
   const meshes = useRef<(THREE.Mesh | null)[]>([]);
-  const eased = useRef(progress.current);
+  // Départ toujours écarté, comme l'image affichée avant la 3D : les galets rejoignent ensuite leur position.
+  const eased = useRef(0);
   const smoothPtr = useRef<PointerVec>({ x: 0, y: 0 });
   const elapsedRef = useRef(0);
 

@@ -1,5 +1,5 @@
 import { useEffect, useRef, type MutableRefObject } from 'react';
-import { Canvas, useThree } from '@react-three/fiber';
+import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import EquilibreScene from './EquilibreScene';
 
 type PointerVec = { x: number; y: number };
@@ -11,9 +11,11 @@ type Props = {
   running: boolean;
   reduced: boolean;
   onFail: () => void;
+  /** Appelé une fois la première image dessinée : l'image de départ peut alors s'effacer. */
+  onReady?: () => void;
 };
 
-export default function Sculpture3D({ progress, pointer, active, running, reduced, onFail }: Props) {
+export default function Sculpture3D({ progress, pointer, active, running, reduced, onFail, onReady }: Props) {
   const failRef = useRef(onFail);
   failRef.current = onFail;
   return (
@@ -36,8 +38,20 @@ export default function Sculpture3D({ progress, pointer, active, running, reduce
       <pointLight position={[-2.2, -1.8, 3.2]} intensity={0.9} distance={9} color="#D8A99A" />
       <EquilibreScene progress={progress} pointer={pointer} animate={running && !reduced} reduced={reduced || !running} />
       <ScrollInvalidator active={active && (reduced || !running)} />
+      <FirstFrame onReady={onReady} />
     </Canvas>
   );
+}
+
+function FirstFrame({ onReady }: { onReady?: () => void }) {
+  const done = useRef(false);
+  useFrame(() => {
+    if (done.current) return;
+    done.current = true;
+    // l'image vient d'être calculée ; on attend qu'elle soit à l'écran
+    requestAnimationFrame(() => requestAnimationFrame(() => onReady?.()));
+  });
+  return null;
 }
 
 // En mode « demand » (pause / mouvement réduit), on redessine sur défilement uniquement.

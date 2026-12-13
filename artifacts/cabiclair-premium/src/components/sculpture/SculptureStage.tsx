@@ -1,6 +1,7 @@
 import { Component, lazy, Suspense, useEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react';
 import { Pause, Play } from 'lucide-react';
 import SculptureFallback from './SculptureFallback';
+import { asset } from '@/lib/assets';
 
 const Sculpture3D = lazy(() => import('./Sculpture3D'));
 
@@ -39,6 +40,8 @@ export default function SculptureStage() {
   const [entered, setEntered] = useState(false);
   // La 3D ne se charge qu'au premier geste du visiteur : le dessin fixe identique occupe la place avant.
   const [interacted, setInteracted] = useState(false);
+  // Vrai dès que la 3D a dessiné sa première image : l'image de départ, identique, peut disparaître.
+  const [ready, setReady] = useState(false);
   const [pageVisible, setPageVisible] = useState(true);
   const [paused, setPaused] = useState(false);
   const [reduced, setReduced] = useState(false);
@@ -64,7 +67,10 @@ export default function SculptureStage() {
       if (!el) return;
       const r = el.getBoundingClientRect();
       const vh = window.innerHeight;
-      progress.current = Math.min(1, Math.max(0, (vh * 0.55 - r.top) / (vh * 0.7)));
+      // 0 quand le centre de la sculpture arrive en bas de l'écran, 1 quand il atteint le milieu :
+      // les galets se rassemblent pendant qu'on les voit monter.
+      const centre = r.top + r.height / 2;
+      progress.current = Math.min(1, Math.max(0, (vh - centre) / (vh * 0.5)));
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -105,6 +111,7 @@ export default function SculptureStage() {
     pointer.current.y = 0;
   };
 
+  const isStatic = reduced || failed || webgl === false;
   const use3D = webgl === true && entered && interacted && !reduced && !failed;
   const running = visible && pageVisible && !paused;
 
@@ -117,21 +124,39 @@ export default function SculptureStage() {
         className="cab-sculpture-stage relative aspect-square w-full"
       >
         <div className="cab-sculpture-halo" aria-hidden="true" />
-        {use3D ? (
-          <Guard fallback={<SculptureFallback />} onFail={() => setFailed(true)}>
-            <Suspense fallback={<SculptureFallback />}>
-              <Sculpture3D
-                progress={progress}
-                pointer={pointer}
-                active={visible && pageVisible}
-                running={running}
-                reduced={reduced}
-                onFail={() => setFailed(true)}
-              />
-            </Suspense>
-          </Guard>
-        ) : (
-          <SculptureFallback />
+        {/* Dessin fixe des galets en équilibre : sans WebGL, avec « réduire les animations » ou en cas d'échec. */}
+        {(webgl === null || isStatic) && (
+          <div className="cab-sculpture-static absolute inset-0">
+            <SculptureFallback />
+          </div>
+        )}
+        {/* Avant la 3D : la même sculpture, rendue d'avance dans son état de départ (galets écartés). */}
+        {!isStatic && !ready && (
+          <img
+            src={asset('sculpture-depart.webp')}
+            alt=""
+            width={780}
+            height={780}
+            decoding="async"
+            className="cab-sculpture-poster absolute inset-0 h-full w-full"
+          />
+        )}
+        {use3D && (
+          <div className="absolute inset-0">
+            <Guard fallback={<SculptureFallback />} onFail={() => setFailed(true)}>
+              <Suspense fallback={null}>
+                <Sculpture3D
+                  progress={progress}
+                  pointer={pointer}
+                  active={visible && pageVisible}
+                  running={running}
+                  reduced={reduced}
+                  onFail={() => setFailed(true)}
+                  onReady={() => setReady(true)}
+                />
+              </Suspense>
+            </Guard>
+          </div>
         )}
       </div>
       <figcaption className="cab-sculpture-caption mt-3 flex items-center justify-between gap-4 text-[hsl(42_20%_72%)]">
