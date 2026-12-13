@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Cabiclair — copie de référence"
+description = "Copie isolée et fidèle du site Cabiclair au commit adfe33fb1d0c2c669b8954d1aeea8ba4a989f9ff, sans refonte ni modification de la production."
+version = "1.0.0"
+id = "artifacts/cabiclair-reference"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 21225
+
+[services.development]
+run = "pnpm --filter @workspace/cabiclair-reference run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/cabiclair-reference", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/cabiclair-reference/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "21225"
+BASE_PATH = "/"

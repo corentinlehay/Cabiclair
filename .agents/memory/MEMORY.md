@@ -1,0 +1,1 @@
+- [Périmètre Cabiclair](cabiclair-scope.md) — copie fidèle d’abord ; production intouchable et refonte uniquement après validation.

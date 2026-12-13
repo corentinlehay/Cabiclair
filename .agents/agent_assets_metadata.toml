@@ -1,0 +1,72 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "Ig3DAcyU7Cxcfhbqnaz7U"
+uri = "file://generated-artifacts/cabiclair/bilan-reference.html"
+type = "html"
+title = "Cabiclair — bilan de référence"
+description = "Provenance, comparaison avec cabiclair.fr, contrôles effectués et configuration inconnue."
+logical_id = "7c8a7279-6fbc-495e-b245-8082afcb56f3"
+content_hash = "sha256:c8d331b07bdc9885e23f6dd7910d3a8f6d371fc02ce93b0fb6fcd824ffa488f5"
+size = 7573
+mtime_ms = 1796648234577
+storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:944fd680-912e-476d-b949-52c351a534ad/7c8a7279-6fbc-495e-b245-8082afcb56f3/84643f25-8cbc-4ce9-85ae-a34965773218"
+storage_version_token = "1796648240963189"
+content_type = "text/html"
+
+[[outputs]]
+id = "xciUPyAZIoLCgwSkczbKU"
+uri = "file://generated-artifacts/cabiclair-brand/logo-horizontal.png"
+type = "image"
+title = "Signature Cabiclair avec coordonnées"
+description = "Logo horizontal mis à jour avec le téléphone et l’adresse e-mail, au format PNG 1120 × 280."
+logical_id = "83c196b9-92d9-4df1-be08-d18377cd6e99"
+content_hash = "sha256:12782f52abcf8561850498f0b64368321373a286a637726638f2896d12d4566b"
+size = 44066
+mtime_ms = 1796671832698
+storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:944fd680-912e-476d-b949-52c351a534ad/83c196b9-92d9-4df1-be08-d18377cd6e99/e5d4010e-7e0e-4937-aff7-8dd8392f3056"
+storage_version_token = "1796671844193149"
+content_type = "image/png"
+
+[[outputs]]
+id = "koUekP6mGdSm-yk5Ilanm"
+uri = "file://generated-artifacts/cabiclair-brand/monogram-square.png"
+type = "image"
+title = "Monogramme Cabiclair — carré"
+description = "Icône carrée en charbon, ivoire et argile, format PNG 1000 × 1000."
+logical_id = "15e8599a-2903-48f5-8549-6fce99067dc3"
+content_hash = "sha256:61aae3e5c3681c5bb66cad5b07de1585e93555425085c47392cfa8634cbec5c3"
+size = 67436
+mtime_ms = 1796671664578
+storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:944fd680-912e-476d-b949-52c351a534ad/15e8599a-2903-48f5-8549-6fce99067dc3/bfd6f098-17a6-4eca-8490-b3285a38bb56"
+storage_version_token = "1796671689953450"
+content_type = "image/png"
+
+[[outputs]]
+id = "BeUG1DNovo_92iswwliEr"
+uri = "file://generated-artifacts/cabiclair-brand/email-signature.png"
+type = "image"
+title = "Signature e-mail Cabiclair compacte"
+description = "PNG transparent de 480 × 84 px, avec le téléphone et l’adresse e-mail."
+logical_id = "40141b7b-36c4-41da-ae06-8c5458b107db"
+content_hash = "sha256:96f800f0453e31ea83c737204bdd51477037dbde6cd7391d2fe7ef3a50dbd06e"
+size = 24595
+mtime_ms = 1796672144843
+storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:944fd680-912e-476d-b949-52c351a534ad/40141b7b-36c4-41da-ae06-8c5458b107db/d66e595e-bbda-485f-ab42-3b9b01c0dc71"
+storage_version_token = "1796672164441484"
+content_type = "image/png"
+
+[[outputs]]
+id = "dC3zRqgFpNCI2Ocr2h3OK"
+uri = "file://generated-artifacts/cabiclair-premium.html"
+type = "html"
+title = "Site Cabiclair — version premium HTML"
+description = "Fichier HTML autonome avec styles, images et sculpture 3D intégrés. Les polices Google et le module de réservation Cal.com utilisent Internet."
+logical_id = "1001b470-aaaa-4c5c-8635-829379445d74"
+content_hash = "sha256:5fba3aa9ce1b8b3c400a6d3237117d2f40c84f4c8e0c8c36fab36c16caed226d"
+size = 2243314
+mtime_ms = 1796672651379
+storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:944fd680-912e-476d-b949-52c351a534ad/1001b470-aaaa-4c5c-8635-829379445d74/2551dbac-48e2-4d76-953c-f4ef31bfe148"
+storage_version_token = "1796672656954703"
+content_type = "text/html"

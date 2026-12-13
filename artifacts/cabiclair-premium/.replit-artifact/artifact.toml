@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/cabiclair-premium/"
+title = "Cabiclair — refonte premium"
+description = "Aperçu séparé de la refonte premium autorisée de Cabiclair. La référence validée et le site public sont conservés sans modification ; aucune publication."
+version = "1.0.0"
+id = "artifacts/cabiclair-premium"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/cabiclair-premium/" ]
+localPort = 25141
+
+[services.development]
+run = "pnpm --filter @workspace/cabiclair-premium run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/cabiclair-premium", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/cabiclair-premium/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "25141"
+BASE_PATH = "/cabiclair-premium/"

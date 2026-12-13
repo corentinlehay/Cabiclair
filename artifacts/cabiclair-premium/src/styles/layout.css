@@ -1,0 +1,75 @@
+/* Mise en page responsive historique (téléphone) */
+/* Téléphone uniquement : conserver la composition ordinateur validée. */
+@media (max-width: 767px) {
+  .wrap { width: calc(100% - 2.5rem); }
+  main { overflow-wrap: anywhere; }
+  .wrap > *, .wrap > div > * { min-width: 0; }
+
+  .cab-header .wrap { gap: .5rem; }
+  .cab-header [data-testid="link-home"] { font-size: 1.125rem; flex-shrink: 0; }
+  .cab-header [data-testid="link-header-book"] {
+    min-height: 44px;
+    padding: .5rem .75rem !important;
+    font-size: .8125rem;
+    white-space: nowrap;
+  }
+  .cab-header [data-testid="button-menu"] {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+  }
+  #mnav a { min-height: 48px; display: flex; align-items: center; }
+
+  .cab-hero { padding-top: 6rem; padding-bottom: 3rem; }
+  #hero-title {
+    font-size: clamp(2.25rem, 10.5vw, 3rem);
+    line-height: 1.04;
+    letter-spacing: -.035em;
+    margin-top: 1.25rem;
+    text-wrap: balance;
+  }
+  .cab-hero-intro { margin-top: 1.5rem; font-size: 1rem; line-height: 1.7; }
+  .cab-hero-actions { display: grid; grid-template-columns: minmax(0, 1fr); margin-top: 1.75rem; gap: .75rem; }
+  .cab-hero-actions .btn { width: 100%; font-size: .875rem; padding-inline: 1rem; }
+  .cab-hero-delivery { margin-top: 1rem; }
+
+  .btn { justify-content: center; min-height: 48px; text-align: center; line-height: 1.4; }
+  .btn svg, .link-u svg { flex-shrink: 0; }
+  .section .btn { width: 100%; align-self: stretch; }
+  .h2 { font-size: clamp(1.9rem, 8.2vw, 2.6rem); line-height: 1.1; text-wrap: balance; }
+  #founder-title { font-size: clamp(2rem, 9.5vw, 2.6rem); line-height: 1.08; text-wrap: balance; }
+  #contact-title { font-size: clamp(2.3rem, 10.5vw, 3rem); line-height: 1.06; text-wrap: balance; }
+  .section p { line-height: 1.65; }
+  .section .eyebrow { line-height: 1.5; }
+
+  .cab-sculpture-caption { flex-direction: column; align-items: stretch; gap: .75rem; }
+  .cab-sculpture-caption > span { text-align: center; line-height: 1.6; font-size: .625rem; }
+  .cab-sculpture-caption button {
+    justify-content: center;
+    min-height: 44px;
+    line-height: 1.4;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  #offres article { padding: 1.5rem; }
+  #offres article > .btn { margin-top: 2rem; }
+  #contact .wrap > .grid > div { padding: 1.25rem; }
+  #contact [data-testid="link-email"] { font-size: 1rem; word-break: normal; overflow-wrap: anywhere; }
+  #reserver { padding: 1.25rem; }
+  #reserver > div:first-child { align-items: stretch; gap: 1.25rem; }
+  #reserver [data-testid="link-cal-fallback"] { display: inline; }
+  #reserver [data-testid="link-cal-fallback"] svg { display: inline; vertical-align: middle; margin-left: .25rem; }
+  #questions summary { gap: 1rem; font-size: 1rem; line-height: 1.5; min-height: 56px; }
+
+  #demo [aria-label="Format d'affichage"] { display: flex; width: 100%; }
+  #demo [aria-label="Format d'affichage"] button { flex: 1; justify-content: center; padding-inline: .5rem; min-height: 44px; }
+  #demo [data-testid="text-demo-fictive"] { border-radius: .75rem; line-height: 1.6; font-size: 14px; }
+  #demo [aria-label="Navigation du site fictif"] { flex-direction: column; align-items: flex-start; gap: .75rem; }
+  #demo [aria-label="Navigation du site fictif"] ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; gap: .375rem; }
+  #demo [aria-label="Navigation du site fictif"] button { width: 100%; min-height: 44px; padding-inline: .5rem; }
+  #demo [data-testid="button-demo-hero-book"] { width: 100%; min-height: 48px; }
+}
+
